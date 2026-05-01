@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cu83wfe0qwumf"]
+
+[ext_resource type="PackedScene" uid="uid://ba3xpkijmsn8y" path="res://scenes/player.tscn" id="1_rqugy"]
+
+[sub_resource type="Gradient" id="Gradient_wtcfe"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0e48y"]
+gradient = SubResource("Gradient_wtcfe")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_epypp"]
+radius = 79.630394
+
+[node name="Tests" type="Node2D" unique_id=1761023239]
+
+[node name="Player" parent="." unique_id=205662333 instance=ExtResource("1_rqugy")]
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=178827830]
+modulate = Color(0.20392157, 1, 1, 1)
+position = Vector2(916, 275)
+texture = SubResource("GradientTexture2D_0e48y")
+
+[node name="Area2D" type="Area2D" parent="Sprite2D2" unique_id=2059524692]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D2/Area2D" unique_id=491383375]
+shape = SubResource("CircleShape2D_epypp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=777277951]
+modulate = Color(0.20392157, 1, 1, 1)
+position = Vector2(172, 270)
+texture = SubResource("GradientTexture2D_0e48y")
+
+[node name="Area2D" type="Area2D" parent="Sprite2D" unique_id=1026140559]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D" unique_id=1482680118]
+shape = SubResource("CircleShape2D_epypp")
