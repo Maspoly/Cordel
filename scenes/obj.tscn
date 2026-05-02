@@ -12,15 +12,24 @@ gradient = SubResource("Gradient_wtcfe")
 [sub_resource type="CircleShape2D" id="CircleShape2D_epypp"]
 radius = 79.630394
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lvdea"]
+size = Vector2(64, 64)
+
 [node name="obj" type="Sprite2D" unique_id=61913024]
 modulate = Color(0.20392157, 1, 1, 1)
 texture = SubResource("GradientTexture2D_0e48y")
 script = ExtResource("1_lvdea")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=920775878]
+[node name="rope detect" type="Area2D" parent="." unique_id=920775878]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1402016741]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="rope detect" unique_id=1402016741]
 shape = SubResource("CircleShape2D_epypp")
 
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
-[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
+[node name="collision" type="StaticBody2D" parent="." unique_id=1260685807]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="collision" unique_id=942064587]
+shape = SubResource("RectangleShape2D_lvdea")
+debug_color = Color(0.95973665, 0, 0.5226575, 0.41960785)
+
+[connection signal="body_entered" from="rope detect" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="rope detect" to="." method="_on_area_2d_body_exited"]

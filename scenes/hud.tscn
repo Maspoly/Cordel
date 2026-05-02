@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dhrx6l04qbfuv"]
+
+[ext_resource type="Script" uid="uid://3xu68rqe3phg" path="res://scripts/hud.gd" id="1_ahhtf"]
+
+[node name="HUD" type="CanvasLayer" unique_id=975419401]
+script = ExtResource("1_ahhtf")
+
+[node name="select" type="ColorRect" parent="." unique_id=27403099]
+offset_left = 1776.0
+offset_top = 32.0
+offset_right = 1880.0
+offset_bottom = 176.0
+pivot_offset = Vector2(52, 72)
+size_flags_horizontal = 4
+color = Color(1, 0.9764706, 0.18039216, 1)
+
+[node name="green" type="ColorRect" parent="." unique_id=1431616851]
+offset_left = 1472.0
+offset_top = 40.0
+offset_right = 1560.0
+offset_bottom = 168.0
+pivot_offset = Vector2(44, 64)
+color = Color(0.5136779, 1, 0.4817497, 1)
+
+[node name="blue" type="ColorRect" parent="." unique_id=37842481]
+offset_left = 1632.0
+offset_top = 40.0
+offset_right = 1720.0
+offset_bottom = 168.0
+pivot_offset = Vector2(44, 64)
+color = Color(0.09019608, 1, 1, 1)
+
+[node name="red" type="ColorRect" parent="." unique_id=1476019071]
+offset_left = 1784.0
+offset_top = 40.0
+offset_right = 1872.0
+offset_bottom = 168.0
+pivot_offset = Vector2(44, 64)
+color = Color(0.9999998, 0.19948575, 0.3419157, 1)

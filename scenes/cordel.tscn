@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cxgaxlch0e32e"]
+
+[ext_resource type="Script" uid="uid://b3hrkcrc1jh7f" path="res://scripts/cordel.gd" id="1_rdln1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ey55e"]
+radius = 37.054016
+
+[node name="cordel" type="Node2D" unique_id=1022757166]
+script = ExtResource("1_rdln1")
+
+[node name="outline" type="Line2D" parent="." unique_id=842300562]
+width = 5.0
+
+[node name="cordel_shape" type="Polygon2D" parent="." unique_id=894276166]
+
+[node name="contact_area" type="Area2D" parent="." unique_id=139808332]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="contact_area" unique_id=1694529479]
+shape = SubResource("CircleShape2D_ey55e")
+
+[connection signal="body_entered" from="contact_area" to="." method="_on_contact_area_body_entered"]
+[connection signal="body_exited" from="contact_area" to="." method="_on_contact_area_body_exited"]
