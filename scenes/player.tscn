@@ -18,9 +18,7 @@ script = ExtResource("1_4flbx")
 
 [node name="sprite" type="Sprite2D" parent="." unique_id=2055655114]
 modulate = Color(0.90588236, 0.18039216, 0.08627451, 1)
-position = Vector2(537, 491)
 texture = SubResource("GradientTexture2D_epypp")
 
 [node name="collision" type="CollisionShape2D" parent="." unique_id=1124679107]
-position = Vector2(537, 491)
 shape = SubResource("RectangleShape2D_0hol4")

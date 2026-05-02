@@ -1,11 +1,14 @@
 extends CharacterBody2D
-
+class_name Player
 
 const SPEED = 300.0
+var pushForce = 15
 
+static var this_position:Vector2
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	var move_direction = Vector2(int(Input.is_action_pressed("right"))-int(Input.is_action_pressed("left")), 
 	int(Input.is_action_pressed("down")) - int(Input.is_action_pressed("up")))
 	velocity = move_direction.normalized() * SPEED
 	move_and_slide()
+	this_position = position
