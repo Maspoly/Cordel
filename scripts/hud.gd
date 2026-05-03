@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+class_name HUD
+
 static var selected_cordel:int = 1
 
 func _process(_delta: float) -> void:

@@ -96,26 +96,26 @@ func _square_management() -> void:
 		var half_width = 30.0 # Usamos metate pois o quadrdo é desenhado a partir do centro
 		var height = 60.0
 		# calula os pontos A, B, C e D do quadrado com base na direção da corda e nas dimensões definidas
-		A = mid - dir * half_width
-		B = mid + dir * half_width
-		var C = B + Vector2(0, height)
-		var D = A + Vector2(0, height)
+		var A2 = mid - dir * half_width
+		var B2 = mid + dir * half_width
+		var C = B2 + Vector2(0, height)
+		var D = A2 + Vector2(0, height)
 		# Cria uma instância do cordel, adiciona à cena e posiciona no centro do quadrado
 		var cordel_scene = preload("res://scenes/cordel.tscn")
 		var cordel = cordel_scene.instantiate()
 		get_tree().current_scene.add_child(cordel)
 		# Posiciona o cordel no centro do quadrado para garantir que ele fique alinhado corretamente
-		var center = (A + B + C + D) * 0.25
+		var center = (A2 + B2 + C + D) * 0.25
 		cordel.position = center
 		# Montamos o quadrado do cordel usando os pontos calculados
 		cordel.outline.default_color = Color.WHITE_SMOKE
 		cordel.outline.width = 5
 		cordel.z_index = 0
-		cordel.outline.add_point(cordel.to_local(A))
-		cordel.outline.add_point(cordel.to_local(B))
+		cordel.outline.add_point(cordel.to_local(A2))
+		cordel.outline.add_point(cordel.to_local(B2))
 		cordel.outline.add_point(cordel.to_local(C))
 		cordel.outline.add_point(cordel.to_local(D))
-		cordel.outline.add_point(cordel.to_local(A))
+		cordel.outline.add_point(cordel.to_local(A2))
 		# Armazena o quadrado do cordel na lista de quadrados da corda para referência futura
 		rope.square.append(cordel)
 
