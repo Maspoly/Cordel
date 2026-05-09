@@ -6,6 +6,7 @@ class_name Cordel
 var monted:bool = false
 var is_there:bool = false
 var color:Color = Color.WHITE_SMOKE
+var used_abillity:bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -14,6 +15,17 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
+	if global_position.y > Player.this_position.y - 6:
+		if outline != null:
+			$outline.z_index = 1
+		if cordel_shape != null:
+			$cordel_shape.z_index = 1
+	else:
+		if outline != null:
+			$outline.z_index = -1
+		if cordel_shape != null:
+			$cordel_shape.z_index = -1
+
 	if is_there:
 		# Verifica se o cordel já foi montado, se não, permite escolher a cor e montar o cordel
 		if !monted:
@@ -34,11 +46,14 @@ func _process(_delta: float) -> void:
 				cordel_shape.polygon = PackedVector2Array([A, B, C, D])
 				monted = true # impede que o cordel seja montado novamente, mantendo a cor e forma escolhida
 				color = outline.default_color
+				outline.width = 2 # esconde o outline para mostrar apenas o cordel montado
 		else:
 			# Permite mostrar a mensagem de poder massa acontecendo quando a ação for realizada, usando a cor do cordel para a mensagem
 			outline.default_color = Color.BLACK
 			if Input.is_action_just_pressed("action"):
-				show_message("*PODER MASSA ACONTECENDO*")
+				if !used_abillity:
+					used_abillity = true # impede que a habilidade seja usada novamente, mantendo o efeito visual e a mensagem
+					show_message("*PODER MASSA ACONTECENDO*")
 
 
 func show_message(text: String):
@@ -47,11 +62,12 @@ func show_message(text: String):
 	get_tree().current_scene.add_child(label)
 	# Define a cor do texto com base na cor do cordel
 	label.text = text
+	label.add_theme_font_size_override("font_size", 3)
 	label.add_theme_color_override("font_color", color)
 	label.add_theme_color_override("font_outline_color", Color.BLACK)
-	label.add_theme_constant_override("outline_size", 2)
+	label.add_theme_constant_override("outline_size", 1)
 
-	label.global_position = global_position + Vector2(0, -40)
+	label.global_position = global_position + Vector2(-10, -20)
 	
 	# Aguarda um tempo para a mensagem desaparecer e depois remove o label e o cordel da cena
 	await get_tree().create_timer(1.5).timeout

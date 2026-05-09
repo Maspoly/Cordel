@@ -7,18 +7,18 @@
 [node name="tests" type="Node2D" unique_id=1287090608]
 
 [node name="obj" parent="." unique_id=61913024 instance=ExtResource("2_vlfgl")]
-position = Vector2(242, 262)
+position = Vector2(43.000015, 79.000015)
 
 [node name="Player" parent="." unique_id=205662333 instance=ExtResource("3_a6qvp")]
-position = Vector2(588, 477)
+position = Vector2(161, 131)
 
 [node name="obj2" parent="." unique_id=771673510 instance=ExtResource("2_vlfgl")]
-position = Vector2(598, 177)
+position = Vector2(214.00003, 29)
 
 [node name="obj3" parent="." unique_id=230064414 instance=ExtResource("2_vlfgl")]
-position = Vector2(417, 683)
+position = Vector2(61.00003, 134.00006)
 
 [node name="obj4" parent="." unique_id=384355826 instance=ExtResource("2_vlfgl")]
-position = Vector2(1324, 510)
+position = Vector2(282, 94)
 
 [node name="HUD" parent="." unique_id=975419401 instance=ExtResource("3_vlfgl")]

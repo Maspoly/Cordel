@@ -6,6 +6,8 @@ class MyRope extends Line2D:
 	var origin:Sprite2D # armazena o objeto de origem da corda 
 	var destiny:Sprite2D # armazena o objeto de destino da corda 
 	var square: Array = []
+	var shadow: Line2D = Line2D.new() # linha para criar a sombra da corda, dando um efeito visual de profundidade
+
 
 static var ropes:Array = [] # atributo estático que tem todos as cordas da cena
 static var total_ropes:int = 0 # numero total de cordas da cena
@@ -22,6 +24,7 @@ func _line_management() -> void:
 		if roped and ropes[this_rope] != null and ropes[this_rope].origin == self:
 			print("Removendo corda em ", self.name)
 			ropes[this_rope].queue_free() # remove a corda da cena
+			ropes[this_rope].shadow.queue_free() # remove a sombra da corda da cena
 			roped = false # permite criar novas cordas
 			ropes.remove_at(this_rope) # remove a corda da lista de cordas
 			this_rope = -1 # reseta a corda do objeto para criar novas cordas
@@ -38,6 +41,11 @@ func _line_management() -> void:
 		if ropes[this_rope] != null and ropes[this_rope].pinned == false:
 			var player_local = ropes[this_rope].to_local(Player.this_position)
 			ropes[this_rope].set_point_position(1, player_local)
+			#atualiza a posição do ponto final da sombra da corda para seguir o jogador, dando um efeito visual de profundidade
+			var start_local = ropes[this_rope].shadow.to_local(ropes[this_rope].get_point_position(0))
+			ropes[this_rope].shadow.set_point_position(0, start_local + Vector2(0, 5))
+			var end_local = ropes[this_rope].shadow.to_local(ropes[this_rope].get_point_position(1))
+			ropes[this_rope].shadow.set_point_position(1, end_local + Vector2(0, 5))
 
 	# Verifica se o jogador está na área do objeto e se a ação de pinagem da corda foi realizada
 	if is_there:
@@ -52,8 +60,8 @@ func _line_management() -> void:
 					# Cria uma nova corda e adiciona à cena e à lista de cordas
 					ropes.append(MyRope.new())
 					get_tree().current_scene.add_child(ropes[this_rope])
-					ropes[this_rope].width = 5
-					ropes[this_rope].default_color = Color.WHITE_SMOKE
+					ropes[this_rope].width = 1
+					ropes[this_rope].default_color = Color.NAVAJO_WHITE
 					# cria um ponto local para a posição e adciona os pontos inicial e final da corda
 					var start = ropes[this_rope].to_local(global_position)
 					var end = ropes[this_rope].to_local(Player.this_position)
@@ -62,6 +70,13 @@ func _line_management() -> void:
 					ropes[this_rope].z_index = 0 # define a z_index para garantir que a corda fique atrás do jogador
 					ropes[this_rope].origin = self # armazena o objeto de origem na corda para referência futura
 					roped = true # impede que outras cordas sejam criadas para outros objetos enquanto esta corda não for pinada
+					ropes[this_rope].shadow.width = 1
+					ropes[this_rope].shadow.default_color = Color(0,0,0,0.5)
+					ropes[this_rope].shadow.z_index = -2 # define a z_index para garantir que a sombra da corda fique atrás da corda e do jogador
+					get_tree().current_scene.add_child(ropes[this_rope].shadow) # adiciona a sombra
+					ropes[this_rope].shadow.add_point(ropes[this_rope].get_point_position(1))
+					ropes[this_rope].shadow.add_point(ropes[this_rope].get_point_position(0))
+
 
 func _square_management() -> void:
 	var rope = ropes[this_rope]
@@ -72,9 +87,9 @@ func _square_management() -> void:
 	print("tamanho da corda: ", size.length())
 	if size.length() < 50.0:
 		return # impede criar o quadrado se a corda for muito curta, evitando problemas de colisão e visual
-	elif size.length() < 600.0:
+	elif size.length() < 120.0:
 		cordel_num = 1 # corda curta
-	elif size.length() < 800.0:
+	elif size.length() < 200.0:
 		cordel_num = 2 # corda média
 	else:
 		cordel_num = 3 # corda longa
@@ -93,8 +108,8 @@ func _square_management() -> void:
 
 		# calcula a direção da corda para orientar o quadrado corretamente
 		var dir = (B - A).normalized()
-		var half_width = 30.0 # Usamos metate pois o quadrdo é desenhado a partir do centro
-		var height = 60.0
+		var half_width = 5.0 # Usamos metate pois o quadrdo é desenhado a partir do centro
+		var height = 10.0
 		# calula os pontos A, B, C e D do quadrado com base na direção da corda e nas dimensões definidas
 		var A2 = mid - dir * half_width
 		var B2 = mid + dir * half_width
@@ -109,8 +124,7 @@ func _square_management() -> void:
 		cordel.position = center
 		# Montamos o quadrado do cordel usando os pontos calculados
 		cordel.outline.default_color = Color.WHITE_SMOKE
-		cordel.outline.width = 5
-		cordel.z_index = 0
+		cordel.outline.width = 1
 		cordel.outline.add_point(cordel.to_local(A2))
 		cordel.outline.add_point(cordel.to_local(B2))
 		cordel.outline.add_point(cordel.to_local(C))
@@ -138,6 +152,8 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 						ropes[total_ropes - 1].destiny = self
 						ropes[total_ropes - 1].set_point_position(1, self.position)
 						ropes[total_ropes - 1].pinned = true
+						var end_local = ropes[this_rope].shadow.to_local(ropes[this_rope].get_point_position(1))
+						ropes[this_rope].shadow.set_point_position(1, end_local + Vector2(0, 5))
 						# reseta a corda do objeto de origem para criar novas cordas
 						roped = false
 						ropes[total_ropes - 1].origin.this_rope = -1

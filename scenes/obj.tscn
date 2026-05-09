@@ -9,25 +9,43 @@ colors = PackedColorArray(1, 1, 1, 1)
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_0e48y"]
 gradient = SubResource("Gradient_wtcfe")
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_epypp"]
-radius = 79.630394
+[sub_resource type="Gradient" id="Gradient_lvdea"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2mqxq"]
+gradient = SubResource("Gradient_lvdea")
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lvdea"]
+radius = 49.999996
+height = 260.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lvdea"]
-size = Vector2(64, 64)
+size = Vector2(64, 221.99998)
 
 [node name="obj" type="Sprite2D" unique_id=61913024]
-modulate = Color(0.20392157, 1, 1, 1)
+modulate = Color(0.46666667, 0.70980394, 0.4627451, 1)
+scale = Vector2(0.096875, 0.096875)
 texture = SubResource("GradientTexture2D_0e48y")
 script = ExtResource("1_lvdea")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=300246532]
+modulate = Color(0.21949545, 0.36827824, 0.21800098, 1)
+position = Vector2(0, 109.96773)
+scale = Vector2(0.99999994, 2.5010078)
+texture = SubResource("GradientTexture2D_2mqxq")
 
 [node name="rope detect" type="Area2D" parent="." unique_id=920775878]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="rope detect" unique_id=1402016741]
-shape = SubResource("CircleShape2D_epypp")
+position = Vector2(0, 79.99999)
+shape = SubResource("CapsuleShape2D_lvdea")
 
 [node name="collision" type="StaticBody2D" parent="." unique_id=1260685807]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="collision" unique_id=942064587]
+position = Vector2(0, 78.99997)
+scale = Vector2(0.9999998, 0.9999998)
 shape = SubResource("RectangleShape2D_lvdea")
 debug_color = Color(0.95973665, 0, 0.5226575, 0.41960785)
 
